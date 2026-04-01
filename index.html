@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Alma Wien – Stille im Herzen der Stadt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #F8F4EE;
+      --cream-dark: #EDE7DD;
+      --gold:       #C9A870;
+      --gold-light: #DFC08A;
+      --gold-dark:  #A88950;
+      --taupe:      #8B7355;
+      --mocha:      #5C4A38;
+      --dark:       #1C1510;
+      --dark-mid:   #2A1F17;
+      --text-dark:  #2C2018;
+      --text-mid:   #6B5D4F;
+      --text-light: #F0EAE0;
+      --glass-bg:   rgba(255,255,255,0.07);
+      --glass-bdr:  rgba(201,168,112,0.2);
+      --glass-blur: blur(20px);
+      --radius:     16px;
+      --radius-lg:  24px;
+      --shadow:     0 8px 32px rgba(28,21,16,0.15);
+      --shadow-lg:  0 20px 60px rgba(28,21,16,0.25);
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── NAV ───────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 3rem;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(28, 21, 16, 0.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(201,168,112,0.12);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(28, 21, 16, 0.88);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,234,224,0.75);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-book {
+      padding: 0.6rem 1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.2s, box-shadow 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-book:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,112,0.35);
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 6rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      animation: zoomIn 12s ease forwards;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(28,21,16,0.15) 0%,
+        rgba(28,21,16,0.1) 40%,
+        rgba(28,21,16,0.65) 75%,
+        rgba(28,21,16,0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(240,234,224,0.65);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s ease forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s ease forwards;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2.2rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(201,168,112,0.4);
+    }
+
+    .btn-outline {
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1px solid rgba(240,234,224,0.3);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    /* Hero Stats */
+    .hero-stats {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 3rem;
+      z-index: 2;
+      display: flex;
+      gap: 2px;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s ease forwards;
+    }
+
+    .hero-stat {
+      padding: 1.2rem 1.8rem;
+      background: rgba(28,21,16,0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(201,168,112,0.15);
+      text-align: center;
+    }
+
+    .hero-stat:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .hero-stat:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,234,224,0.55);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ─── MARQUEE ───────────────────────────────────────────────────────────── */
+    .marquee-section {
+      background: var(--gold);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 2rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+
+    .marquee-item .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--dark);
+      border-radius: 50%;
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    /* ─── SECTION COMMONS ───────────────────────────────────────────────────── */
+    section { padding: 7rem 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(240,234,224,0.6);
+      max-width: 520px;
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── ABOUT / INTRO ─────────────────────────────────────────────────────── */
+    .about-section {
+      background: var(--dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      height: 520px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .about-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(201,168,112,0.15);
+      pointer-events: none;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(28,21,16,0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201,168,112,0.2);
+      border-radius: var(--radius);
+    }
+
+    .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .badge-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,234,224,0.55);
+      margin-top: 4px;
+    }
+
+    .about-text .section-desc {
+      margin-bottom: 2rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(201,168,112,0.1);
+      border: 1px solid rgba(201,168,112,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+
+    .feature-text span {
+      font-size: 0.76rem;
+      color: rgba(240,234,224,0.5);
+    }
+
+    /* ─── ROOMS ─────────────────────────────────────────────────────────────── */
+    .rooms-section {
+      background: var(--dark-mid);
+    }
+
+    .rooms-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .room-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,112,0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+
+    .room-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(201,168,112,0.3);
+    }
+
+    .room-image {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .room-image img {
+      transition: transform 0.8s ease;
+    }
+
+    .room-card:hover .room-image img {
+      transform: scale(1.08);
+    }
+
+    .room-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 50px;
+    }
+
+    .room-body {
+      padding: 1.8rem;
+    }
+
+    .room-name {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .room-size {
+      font-size: 0.78rem;
+      color: rgba(240,234,224,0.45);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .room-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .room-features li {
+      font-size: 0.82rem;
+      color: rgba(240,234,224,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .room-features li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(201,168,112,0.1);
+    }
+
+    .room-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-price .from {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,234,224,0.4);
+    }
+
+    .room-price .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .room-price .per-night {
+      font-size: 0.65rem;
+      color: rgba(240,234,224,0.4);
+    }
+
+    .btn-room {
+      padding: 0.6rem 1.4rem;
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,112,0.35);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-room:hover {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ─── GALLERY ───────────────────────────────────────────────────────────── */
+    .gallery-section {
+      background: var(--dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,21,16,0.75) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ─── AMENITIES ─────────────────────────────────────────────────────────── */
+    .amenities-section {
+      background: var(--dark-mid);
+    }
+
+    .amenities-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .amenities-header .section-desc {
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .amenity-card {
+      padding: 2rem 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-bdr);
+      border-radius: var(--radius);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(201,168,112,0.35);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .amenity-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .amenity-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .amenity-desc {
+      font-size: 0.78rem;
+      color: rgba(240,234,224,0.45);
+      line-height: 1.6;
+    }
+
+    /* ─── CONTACT / BOOKING ─────────────────────────────────────────────────── */
+    .contact-section {
+      background: var(--dark);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-info .section-desc {
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(201,168,112,0.08);
+      border: 1px solid rgba(201,168,112,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .contact-item-text span {
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .checkin-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding: 1.5rem;
+      background: rgba(201,168,112,0.05);
+      border: 1px solid rgba(201,168,112,0.12);
+      border-radius: var(--radius);
+    }
+
+    .checkin-item {
+      text-align: center;
+    }
+
+    .checkin-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .checkin-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    /* Booking Form */
+    .booking-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,112,0.15);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,234,224,0.5);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.8rem 1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,112,0.15);
+      border-radius: 10px;
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C9A870' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-group select option {
+      background: #1C1510;
+      color: var(--cream);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(201,168,112,0.5);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(240,234,224,0.25);
+    }
+
+    .form-group textarea { resize: none; min-height: 90px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      margin-top: 1.2rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(201,168,112,0.35);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────────────── */
+    footer {
+      background: #110D0A;
+      border-top: 1px solid rgba(201,168,112,0.1);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: rgba(240,234,224,0.4);
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.84rem;
+      color: rgba(240,234,224,0.45);
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-stars span {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .footer-rating-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .footer-rating-label {
+      font-size: 0.75rem;
+      color: rgba(240,234,224,0.4);
+      margin-top: 4px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(240,234,224,0.3);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links li a {
+      font-size: 0.75rem;
+      color: rgba(240,234,224,0.3);
+      transition: color 0.3s;
+    }
+
+    .footer-links li a:hover { color: var(--gold); }
+
+    /* ─── Keyframes ─────────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.5rem; }
+      section { padding: 4rem 0; }
+      .hero-content { padding: 0 1.5rem; }
+      .hero-stats { position: static; margin-top: 2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-name">Hotel Alma Wien</span>
+      <span class="nav-logo-tag">Boutique Hotel · Wien 1010</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#rooms">Zimmer</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#amenities">Ausstattung</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+
+    <a href="#contact" class="btn-book">Jetzt buchen</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="01-hero-room-morning.webp" alt="Hotel Alma Wien – Zimmer im Morgenlicht" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Boutique Hotel Wien</p>
+      <h1 class="hero-title">
+        Hotel <em>Alma</em><br>Wien
+      </h1>
+      <p class="hero-subtitle">Stille im Herzen der Stadt</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Zimmer buchen</a>
+        <a href="#rooms" class="btn-outline">Zimmer entdecken</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">24</span>
+        <span class="stat-label">Zimmer</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">15</span>
+        <span class="stat-label">Jahre</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">4.9</span>
+        <span class="stat-label">Bewertung</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">★★★★</span>
+        <span class="stat-label">Kategorie</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- items duplicated via JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img src="02-room-standard.webp" alt="Gemütliches Zimmer im Hotel Alma Wien" />
+          <div class="about-badge">
+            <div class="badge-num">15+</div>
+            <div class="badge-text">Jahre Gastfreundschaft</div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p class="section-eyebrow reveal">Über Hotel Alma Wien</p>
+          <h2 class="section-title reveal reveal-delay-1">Ihr ruhiges Zuhause<br><em>im Herzen Wiens</em></h2>
+          <p class="section-desc reveal reveal-delay-2">
+            Das Hotel Alma Wien verbindet die elegante Zurückhaltung eines modernen Boutique-Hotels mit der warmen Atmosphäre eines echten Wiener Gasthofes. Zentral gelegen, ruhig gelegen — ein Ort zum Ankommen.
+          </p>
+          <p class="section-desc reveal reveal-delay-2" style="margin-top: 1rem;">
+            Jedes unserer 24 Zimmer wurde mit Liebe zum Detail gestaltet: natürliche Materialien, weiche Lichtstimmungen und die charakteristische Stille, die unser Haus so besonders macht.
+          </p>
+
+          <div class="about-features" style="margin-top: 2rem;">
+            <div class="about-feature reveal reveal-delay-3">
+              <div class="feature-icon">🏙️</div>
+              <div class="feature-text">
+                <strong>Innenstadt-Lage</strong>
+                <span>U-Bahn & Sehenswürdigkeiten fußläufig</span>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-3">
+              <div class="feature-icon">🛏️</div>
+              <div class="feature-text">
+                <strong>24 exklusive Zimmer</strong>
+                <span>Individuell eingerichtet, höchster Komfort</span>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-4">
+              <div class="feature-icon">☕</div>
+              <div class="feature-text">
+                <strong>Wiener Frühstück</strong>
+                <span>Täglich frisch, regionale Produkte</span>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-4">
+              <div class="feature-icon">✨</div>
+              <div class="feature-text">
+                <strong>Persönlicher Service</strong>
+                <span>Concierge & 24h Rezeption</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ ROOMS -->
+  <section class="rooms-section" id="rooms">
+    <div class="container">
+      <div class="rooms-header">
+        <div>
+          <p class="section-eyebrow reveal">Unsere Zimmer</p>
+          <h2 class="section-title reveal reveal-delay-1">Komfort auf<br><em>höchstem Niveau</em></h2>
+        </div>
+        <p class="section-desc reveal" style="text-align:right; max-width:300px;">
+          Alle Preise inkl. Frühstück und Stadtsteuer. Check-in ab 15:00 Uhr.
+        </p>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Standard -->
+        <div class="room-card reveal">
+          <div class="room-image">
+            <img src="02-room-standard.webp" alt="Standard Zimmer" />
+            <span class="room-badge">Standard</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Standard Zimmer</h3>
+            <p class="room-size">18 m² · Einzelbett oder Doppelbett</p>
+            <ul class="room-features">
+              <li>Kostenfreies WLAN</li>
+              <li>Smart-TV 43"</li>
+              <li>En-suite Badezimmer</li>
+              <li>Klimaanlage</li>
+              <li>Wiener Frühstück inkl.</li>
+            </ul>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="from">ab</span>
+                <span class="amount">€99</span>
+                <span class="per-night">/ Nacht</span>
+              </div>
+              <a href="#contact" class="btn-room">Buchen</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deluxe -->
+        <div class="room-card reveal reveal-delay-1">
+          <div class="room-image">
+            <img src="03-room-deluxe.webp" alt="Deluxe Zimmer Wien" />
+            <span class="room-badge" style="background: var(--gold-dark);">Deluxe</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Deluxe Zimmer</h3>
+            <p class="room-size">25 m² · Queensize-Bett</p>
+            <ul class="room-features">
+              <li>Kostenfreies Premium-WLAN</li>
+              <li>Smart-TV 55"</li>
+              <li>Badezimmer mit Dusche & Wanne</li>
+              <li>Klimaanlage & Minibar</li>
+              <li>Stadtblick, höhere Etage</li>
+            </ul>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="from">ab</span>
+                <span class="amount">€139</span>
+                <span class="per-night">/ Nacht</span>
+              </div>
+              <a href="#contact" class="btn-room">Buchen</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite -->
+        <div class="room-card reveal reveal-delay-2">
+          <div class="room-image">
+            <img src="04-room-details.webp" alt="Suite Hotel Alma Wien" />
+            <span class="room-badge" style="background: #7A5C3A;">Suite</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Junior Suite</h3>
+            <p class="room-size">40 m² · King-Bett · Wohnbereich</p>
+            <ul class="room-features">
+              <li>Separater Wohnbereich</li>
+              <li>Premium-Badezimmer mit LED-Spiegel</li>
+              <li>Nespresso-Maschine & Minibar</li>
+              <li>Bademantel & Hausschuhe</li>
+              <li>Late Checkout bis 14:00 Uhr</li>
+            </ul>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="from">ab</span>
+                <span class="amount">€199</span>
+                <span class="per-night">/ Nacht</span>
+              </div>
+              <a href="#contact" class="btn-room">Buchen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <p class="section-eyebrow reveal">Galerie</p>
+      <h2 class="section-title reveal reveal-delay-1">Einblicke in<br><em>Hotel Alma Wien</em></h2>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img src="01-hero-room-morning.webp" alt="Morgenlichtstimmung Zimmer" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">Morgenlichtstimmung</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img src="03-room-deluxe.webp" alt="Deluxe Zimmer" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">Deluxe Zimmer</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img src="04-room-details.webp" alt="Zimmer Details" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">Ausstattung & Details</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img src="02-room-standard.webp" alt="Standard Zimmer" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">Standard Zimmer</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img src="05-bathroom.webp" alt="Badezimmer" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">Premium Badezimmer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ AMENITIES -->
+  <section class="amenities-section" id="amenities">
+    <div class="container">
+      <div class="amenities-header">
+        <p class="section-eyebrow reveal" style="justify-content:center;">Ausstattung & Services</p>
+        <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Alles, was Sie<br><em>brauchen</em></h2>
+        <p class="section-desc reveal reveal-delay-2" style="margin: 1rem auto 0; text-align:center;">
+          Von der Ankunft bis zur Abreise — wir sorgen für Ihren Komfort.
+        </p>
+      </div>
+
+      <div class="amenities-grid">
+        <div class="amenity-card reveal">
+          <span class="amenity-icon">🍳</span>
+          <div class="amenity-name">Wiener Frühstück</div>
+          <div class="amenity-desc">Täglich frisch zubereitet mit regionalen Produkten, 07:00–10:30 Uhr</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-1">
+          <span class="amenity-icon">🚗</span>
+          <div class="amenity-name">Parkplatz</div>
+          <div class="amenity-desc">Eigene Tiefgarage direkt am Hotel, auf Anfrage buchbar</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-2">
+          <span class="amenity-icon">📶</span>
+          <div class="amenity-name">Kostenloses WLAN</div>
+          <div class="amenity-desc">Highspeed-Internet in allen Zimmern und öffentlichen Bereichen</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-3">
+          <span class="amenity-icon">🎩</span>
+          <div class="amenity-name">Concierge Service</div>
+          <div class="amenity-desc">Persönliche Empfehlungen, Reservierungen und Stadtführungen</div>
+        </div>
+        <div class="amenity-card reveal">
+          <span class="amenity-icon">🏙️</span>
+          <div class="amenity-name">Innenstadt-Lage</div>
+          <div class="amenity-desc">Schottengasse, 5 Minuten zu Fuß zum Stephansdom</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-1">
+          <span class="amenity-icon">🧴</span>
+          <div class="amenity-name">Premium Toilettenartikel</div>
+          <div class="amenity-desc">Hochwertige Pflegeprodukte in jedem Zimmer inklusive</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-2">
+          <span class="amenity-icon">🔐</span>
+          <div class="amenity-name">24h Rezeption</div>
+          <div class="amenity-desc">Unser Team ist rund um die Uhr für Sie da</div>
+        </div>
+        <div class="amenity-card reveal reveal-delay-3">
+          <span class="amenity-icon">🧺</span>
+          <div class="amenity-name">Wäscheservice</div>
+          <div class="amenity-desc">Express-Reinigung auf Wunsch, Abgabe bis 10:00 Uhr</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="contact-info">
+          <p class="section-eyebrow reveal">Kontakt & Buchung</p>
+          <h2 class="section-title reveal reveal-delay-1">Wir freuen uns<br>auf <em>Ihren Besuch</em></h2>
+          <p class="section-desc reveal reveal-delay-2">
+            Buchen Sie direkt bei uns — ohne Gebühren und mit persönlicher Beratung. Unser Team steht Ihnen telefonisch, per E-Mail oder über das Formular gerne zur Verfügung.
+          </p>
+
+          <div class="contact-details" style="margin-top: 2rem;">
+            <div class="contact-item reveal reveal-delay-1">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <strong>Adresse</strong>
+                <span>Schottengasse 7, 1010 Wien, Österreich</span>
+              </div>
+            </div>
+            <div class="contact-item reveal reveal-delay-2">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <strong>Telefon</strong>
+                <span>+43 1 532 88 90</span>
+              </div>
+            </div>
+            <div class="contact-item reveal reveal-delay-3">
+              <div class="contact-item-icon">✉️</div>
+              <div class="contact-item-text">
+                <strong>E-Mail</strong>
+                <span>welcome@hotel-alma-wien.at</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkin-row reveal reveal-delay-2">
+            <div class="checkin-item">
+              <span class="checkin-label">Check-in</span>
+              <span class="checkin-time">15:00</span>
+            </div>
+            <div class="checkin-item" style="border-left: 1px solid rgba(201,168,112,0.15);">
+              <span class="checkin-label">Check-out</span>
+              <span class="checkin-time">11:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="booking-form reveal">
+          <h3 class="form-title">Anfrage senden</h3>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fname">Vorname</label>
+                <input type="text" id="fname" placeholder="Max" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Nachname</label>
+                <input type="text" id="lname" placeholder="Mustermann" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" placeholder="max@beispiel.at" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="tel" id="phone" placeholder="+43 …" />
+              </div>
+              <div class="form-group">
+                <label for="checkin">Anreise</label>
+                <input type="date" id="checkin" required />
+              </div>
+              <div class="form-group">
+                <label for="checkout">Abreise</label>
+                <input type="date" id="checkout" required />
+              </div>
+              <div class="form-group">
+                <label for="room">Zimmertyp</label>
+                <select id="room">
+                  <option value="">Zimmer wählen …</option>
+                  <option value="standard">Standard Zimmer – ab €99/Nacht</option>
+                  <option value="deluxe">Deluxe Zimmer – ab €139/Nacht</option>
+                  <option value="suite">Junior Suite – ab €199/Nacht</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guests">Gäste</label>
+                <select id="guests">
+                  <option value="1">1 Person</option>
+                  <option value="2" selected>2 Personen</option>
+                  <option value="3">3 Personen</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="message">Besondere Wünsche</label>
+                <textarea id="message" placeholder="Allergien, Sonderwünsche, Anlass…"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Buchungsanfrage senden →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Hotel Alma Wien</div>
+          <div class="footer-brand-tag">Boutique Hotel · Wien 1010</div>
+          <p class="footer-desc">
+            Stille im Herzen der Stadt. Ihr persönliches Refugium in der Wiener Innenstadt — modern, warm und authentisch.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">Über uns</a></li>
+            <li><a href="#rooms">Zimmer & Suiten</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="#amenities">Ausstattung</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informationen</h4>
+          <ul>
+            <li><a href="#">AGB</a></li>
+            <li><a href="#">Datenschutz</a></li>
+            <li><a href="#">Impressum</a></li>
+            <li><a href="#">Stornierungsbedingungen</a></li>
+            <li><a href="#">Barrierefreiheit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bewertungen</h4>
+          <div class="footer-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div class="footer-rating-num">4.9</div>
+          <div class="footer-rating-label">Basierend auf 380 Bewertungen</div>
+
+          <div style="margin-top: 1.5rem;">
+            <div style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;">Öffnungszeiten</div>
+            <div style="font-size: 0.82rem; color: rgba(240,234,224,0.45); line-height: 1.8;">
+              Rezeption: 24 Stunden<br>
+              Frühstück: 07:00–10:30<br>
+              Check-in: ab 15:00 Uhr
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Hotel Alma Wien. Alle Rechte vorbehalten.</p>
+        <ul class="footer-links">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════ JS -->
+  <script>
+    /* ── Nav scroll ───────────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Marquee populate ─────────────────────────── */
+    const marqueeItems = [
+      '🍳 Wiener Frühstück',
+      '🚗 Tiefgarage',
+      '📶 Kostenloses WLAN',
+      '🏙️ Innenstadt-Lage',
+      '🎩 Concierge',
+      '🔐 24h Rezeption',
+      '🧴 Premium Amenities',
+      '🧺 Wäscheservice',
+      '✨ Klimatisierte Zimmer',
+      '🍷 Minibar',
+      '📺 Smart-TV',
+      '🛁 En-suite Bad',
+    ];
+
+    const track = document.getElementById('marqueeTrack');
+    const doubled = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
+    doubled.forEach(item => {
+      const el = document.createElement('span');
+      el.className = 'marquee-item';
+      el.innerHTML = `${item}<span class="dot"></span>`;
+      track.appendChild(el);
+    });
+
+    /* ── Reveal on scroll ─────────────────────────── */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    /* ── Hero parallax ────────────────────────────── */
+    const heroBg = document.querySelector('.hero-bg');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight) {
+        heroBg.style.transform = `translateY(${scrolled * 0.35}px)`;
+      }
+    }, { passive: true });
+
+    /* ── Date min today ───────────────────────────── */
+    const today = new Date().toISOString().split('T')[0];
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    document.getElementById('checkin').min = today;
+    document.getElementById('checkin').value = today;
+    document.getElementById('checkout').min = tomorrow;
+    document.getElementById('checkout').value = tomorrow;
+
+    document.getElementById('checkin').addEventListener('change', function() {
+      const nextDay = new Date(this.value);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const nd = nextDay.toISOString().split('T')[0];
+      document.getElementById('checkout').min = nd;
+      if (document.getElementById('checkout').value <= this.value) {
+        document.getElementById('checkout').value = nd;
+      }
+    });
+
+    /* ── Form submit ──────────────────────────────── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      const original = btn.textContent;
+      btn.textContent = '✓ Anfrage gesendet!';
+      btn.style.background = '#5C8A55';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        e.target.reset();
+        document.getElementById('checkin').value = today;
+        document.getElementById('checkout').value = tomorrow;
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
